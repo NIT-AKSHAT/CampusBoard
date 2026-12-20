@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/react'
+import { Show, SignInButton, UserButton } from '@clerk/react'
 import { useProfile } from '../context/UserContext'
 
 const linkClass = ({ isActive }) =>
@@ -44,14 +44,14 @@ export default function Navbar() {
               {profile.role}
             </span>
           )}
-          <SignedOut>
+          <Show when="signed-out">
             <SignInButton mode="modal">
               <button className="btn-primary">Sign in</button>
             </SignInButton>
-          </SignedOut>
-          <SignedIn>
+          </Show>
+          <Show when="signed-in">
             <UserButton />
-          </SignedIn>
+          </Show>
           <button
             className="rounded-md p-2 text-white hover:bg-white/10 md:hidden"
             onClick={() => setOpen(!open)}

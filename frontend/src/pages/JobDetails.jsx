@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { SignedOut, SignInButton } from '@clerk/react'
+import { Show, SignInButton } from '@clerk/react'
 import api, { errorMessage } from '../api/client'
 import { useProfile } from '../context/UserContext'
 import { Spinner, ErrorMessage } from '../components/Feedback'
@@ -94,10 +94,10 @@ export default function JobDetails() {
         <p className="mt-2 whitespace-pre-line text-slate-600">{job.description}</p>
 
         <div className="mt-8 border-t border-slate-200 pt-6">
-          <SignedOut>
+          <Show when="signed-out">
             <p className="mb-3 text-sm text-slate-600">Sign in to apply for this job.</p>
             <SignInButton mode="modal"><button className="btn-primary">Sign in to apply</button></SignInButton>
-          </SignedOut>
+          </Show>
 
           {profile?.role === 'recruiter' && (
             <p className="text-sm text-slate-500">You are signed in as a recruiter, so applying is disabled.</p>

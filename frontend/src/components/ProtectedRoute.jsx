@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router-dom'
-import { SignedIn, SignedOut, SignInButton } from '@clerk/react'
+import { Show, SignInButton } from '@clerk/react'
 import { useProfile } from '../context/UserContext'
 import { Spinner, ErrorMessage } from './Feedback'
 
@@ -10,7 +10,7 @@ export default function ProtectedRoute({ role, children }) {
 
   return (
     <>
-      <SignedOut>
+      <Show when="signed-out">
         <div className="card mx-auto mt-16 max-w-md p-8 text-center">
           <h2 className="text-xl font-bold text-navy-900">Please sign in</h2>
           <p className="mt-2 text-sm text-slate-500">You need an account to view this page.</p>
@@ -18,9 +18,9 @@ export default function ProtectedRoute({ role, children }) {
             <button className="btn-primary mt-5">Sign in</button>
           </SignInButton>
         </div>
-      </SignedOut>
+      </Show>
 
-      <SignedIn>
+      <Show when="signed-in">
         {loading ? (
           <Spinner label="Loading your profile..." />
         ) : error ? (
@@ -32,7 +32,7 @@ export default function ProtectedRoute({ role, children }) {
         ) : (
           children
         )}
-      </SignedIn>
+      </Show>
     </>
   )
 }
