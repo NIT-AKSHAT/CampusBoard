@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import api, { errorMessage } from '../api/client'
 import { Spinner, ErrorMessage, EmptyState } from '../components/Feedback'
 import StatusBadge from '../components/StatusBadge'
-
+import { ResumeDownload } from "../components/Resume";
 export default function Applicants() {
   const { id } = useParams()
   const [job, setJob] = useState(null)
@@ -77,6 +77,19 @@ export default function Applicants() {
                         <td className="px-4 py-3">
                           <p className="font-medium text-navy-900">{app.studentId?.name}</p>
                           <p className="text-xs text-slate-500">{app.studentId?.email}</p>
+                          <td className="px-4 py-3">
+
+  <p className="font-medium text-navy-900">
+    {app.studentId?.name}
+  </p>
+
+  <p className="text-xs text-slate-500">
+    {app.studentId?.email}
+  </p>
+
+  <ResumeDownload id={app._id} />
+
+</td>
                         </td>
                         <td className="px-4 py-3">{app.studentId?.branch}</td>
                         <td className="px-4 py-3">{app.studentId?.cgpa}</td>

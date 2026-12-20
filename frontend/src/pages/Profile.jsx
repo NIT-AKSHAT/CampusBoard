@@ -2,7 +2,7 @@ import { useState } from 'react'
 import api, { errorMessage } from '../api/client'
 import { useProfile } from '../context/UserContext'
 import { ErrorMessage } from '../components/Feedback'
-
+import { ResumeUpload } from "../components/Resume.jsx";
 export default function Profile() {
   const { profile, setProfile } = useProfile()
   const [form, setForm] = useState({
@@ -71,6 +71,7 @@ export default function Profile() {
 
         <button className="btn-primary w-full" disabled={saving}>{saving ? 'Saving...' : 'Save profile'}</button>
       </form>
+      <ResumeUpload />
     </div>
   )
 }

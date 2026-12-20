@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+coverage/
+
+# AWS credentials
+.aws/
+*.pem
+*.key
+*.ppk
+credentials
+.npmrc
+
+# Local configuration
+.config/campusboard-s3/
+
+# Uploaded files
+uploads/
+resumes/
+
+# Logs
+*.log
+logs/
+
+# Backup files
+*.bak
+*.backup
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
